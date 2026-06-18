@@ -18,6 +18,9 @@ public class ForCompose {
     }
 
     private static String firstChar(ControlOverlappingLetter hwpOverlappingLetter) {
+        if (hwpOverlappingLetter.getHeader().getOverlappingLetterList().isEmpty()) {
+            return "";
+        }
         return hwpOverlappingLetter.getHeader().getOverlappingLetterList().get(0).toUTF16LEString();
     }
 
