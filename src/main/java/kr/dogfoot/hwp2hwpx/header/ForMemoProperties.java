@@ -26,7 +26,12 @@ public class ForMemoProperties extends Converter {
 
         int id = 1;
         for (MemoShape item : memoShapeList) {
-            memoPr = refList.memoProperties().addNew().idAnd(String.valueOf(id));
+            MemoPr newEntry = refList.memoProperties().addNew();
+            if (newEntry == null) {
+                id++;
+                continue;
+            }
+            memoPr = newEntry.idAnd(String.valueOf(id));
             hwpMemoShape = item;
 
             memoPr();
