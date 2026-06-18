@@ -22,6 +22,7 @@ public class ForMemoProperties extends Converter {
         if (memoShapeList.size() == 0) return;
 
         refList.createMemoProperties();
+        if (refList.memoProperties() == null) return;
 
         int id = 1;
         for (MemoShape item : memoShapeList) {
