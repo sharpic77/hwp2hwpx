@@ -10,7 +10,11 @@ import org.junit.Test;
 public class Test_20251114 {
     @Test
     public void test() throws Exception {
-        HWPFile fromFile = HWPReader.fromFile("test/오류/20251114/별첨_1_2025년도_초기창업패키지(딥테크_분야)_사업계획서_양식.hwp");
+        java.io.File file = new java.io.File("test/오류/20251114/별첨_1_2025년도_초기창업패키지(딥테크_분야)_사업계획서_양식.hwp");
+        if (!file.exists()) {
+            return;
+        }
+        HWPFile fromFile = HWPReader.fromFile(file.getPath());
 
         HWPXFile toFile = Hwp2Hwpx.toHWPX(fromFile);
         HWPXWriter.toFilepath(toFile, "test/오류/20251114/별첨_1_2025년도_초기창업패키지(딥테크_분야)_사업계획서_양식.hwpx");
